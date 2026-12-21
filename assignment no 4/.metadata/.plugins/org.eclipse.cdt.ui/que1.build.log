@@ -1,0 +1,24 @@
+11:39:22 **** Build of configuration Debug for project que1 ****
+make -j16 all 
+arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F407G_DISC1 -DSTM32F4 -DSTM32F407VGTx -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -ftls-model=local-exec -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=soft -mthumb -o "Src/main.o"
+../Src/main.c:26:9: warning: "BV" redefined
+   26 | #define BV(n) (1U << (n))
+      |         ^~
+In file included from ../Src/main.c:24:
+../Inc/stm32f4xx.h:228:9: note: this is the location of the previous definition
+  228 | #define BV(n)     (1 << (n))
+      |         ^~
+arm-none-eabi-gcc -o "que1.elf" @"objects.list"   -mcpu=cortex-m4 -T"D:\switch\que1\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="que1.map" -Wl,--gc-sections -static -z noexecstack --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: que1.elf
+ 
+arm-none-eabi-size  que1.elf 
+arm-none-eabi-objdump -h -S que1.elf  > "que1.list"
+   text	   data	    bss	    dec	    hex	filename
+    964	      0	   1568	   2532	    9e4	que1.elf
+Finished building: default.size.stdout
+ 
+Finished building: que1.list
+ 
+
+11:39:25 Build Finished. 0 errors, 1 warnings. (took 2s.924ms)
+
