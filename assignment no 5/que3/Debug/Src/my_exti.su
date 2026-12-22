@@ -1,0 +1,2 @@
+../Src/my_exti.c:9:6:init_exti0_switch	8	static
+../Src/my_exti.c:35:6:EXTI0_IRQHandler	0	static

@@ -1,0 +1,46 @@
+/*
+ * my_exti.c
+ *
+ *  Created on: 19-Dec-2026
+ *      Author: Prajol
+ */
+
+
+#include "my_exti.h"
+
+void init_exti0_switch(void)
+{
+    // Enable clock for GPIOA
+    RCC->AHB1ENR |= BV(0);
+
+    // Configure PA0 as input
+    GPIOA->MODER &= ~(BV(0) | BV(1));
+
+    // Configure PA0 as push-pull
+    GPIOA->OTYPER &= ~BV(0);
+
+    // Configure PA0 as low speed
+    GPIOA->OSPEEDR &= ~(BV(0) | BV(1));
+
+    // No pull-up or pull-down
+    GPIOA->PUPDR &= ~(BV(0) | BV(1));
+
+    // Enable SYSCFG clock
+    RCC->APB2ENR |= BV(14);
+
+    // Select PA0 as EXTI0 source
+    SYSCFG->EXTICR[0] &= ~(0xFU << 0);
+
+    // Unmask EXTI0
+    EXTI->IMR |= BV(0);
+
+    // Falling-edge trigger
+    EXTI->FTSR |= BV(0);
+    EXTI->RTSR &= ~BV(0);
+
+    // Clear any pending interrupt
+    EXTI->PR = BV(0);
+
+    // Enable EXTI0 in NVIC
+    NVIC_EnableIRQ(EXTI0_IRQn);
+}

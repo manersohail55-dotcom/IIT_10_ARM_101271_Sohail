@@ -1,0 +1,10 @@
+10:39:22 **** Incremental Build of configuration Debug for project que3 ****
+make -j16 all 
+arm-none-eabi-size  que3.elf 
+   text	   data	    bss	    dec	    hex	filename
+   1140	      4	   1572	   2716	    a9c	que3.elf
+Finished building: default.size.stdout
+ 
+
+10:39:23 Build Finished. 0 errors, 0 warnings. (took 474ms)
+

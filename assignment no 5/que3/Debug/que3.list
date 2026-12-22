@@ -1,0 +1,624 @@
+
+que3.elf:     file format elf32-littlearm
+
+Sections:
+Idx Name          Size      VMA       LMA       File off  Algn
+  0 .isr_vector   00000188  08000000  08000000  00001000  2**0
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  1 .text         000002e4  08000188  08000188  00001188  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+  2 .rodata       00000000  0800046c  0800046c  00002004  2**0
+                  CONTENTS, ALLOC, LOAD, DATA
+  3 .ARM.extab    00000000  0800046c  0800046c  00002004  2**0
+                  CONTENTS, READONLY
+  4 .ARM          00000000  0800046c  0800046c  00002004  2**0
+                  CONTENTS, READONLY
+  5 .preinit_array 00000000  0800046c  0800046c  00002004  2**0
+                  CONTENTS, ALLOC, LOAD, DATA
+  6 .init_array   00000004  0800046c  0800046c  0000146c  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  7 .fini_array   00000004  08000470  08000470  00001470  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  8 .data         00000004  20000000  08000474  00002000  2**2
+                  CONTENTS, ALLOC, LOAD, DATA
+  9 .ccmram       00000000  10000000  10000000  00002004  2**0
+                  CONTENTS
+ 10 .bss          00000024  20000004  20000004  00002004  2**2
+                  ALLOC
+ 11 ._user_heap_stack 00000600  20000028  20000028  00002004  2**0
+                  ALLOC
+ 12 .ARM.attributes 0000002a  00000000  00000000  00002004  2**0
+                  CONTENTS, READONLY
+ 13 .debug_info   000016fb  00000000  00000000  0000202e  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 14 .debug_abbrev 000006d3  00000000  00000000  00003729  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 15 .debug_loclists 0000019a  00000000  00000000  00003dfc  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 16 .debug_aranges 00000100  00000000  00000000  00003f98  2**3
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 17 .debug_rnglists 000000d8  00000000  00000000  00004098  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 18 .debug_macro  000175ec  00000000  00000000  00004170  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 19 .debug_line   00001c0d  00000000  00000000  0001b75c  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 20 .debug_str    000883a9  00000000  00000000  0001d369  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 21 .comment      00000043  00000000  00000000  000a5712  2**0
+                  CONTENTS, READONLY
+ 22 .debug_frame  0000014c  00000000  00000000  000a5758  2**2
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 23 .debug_line_str 00000041  00000000  00000000  000a58a4  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+
+Disassembly of section .text:
+
+08000188 <__do_global_dtors_aux>:
+ 8000188:	b510      	push	{r4, lr}
+ 800018a:	4c05      	ldr	r4, [pc, #20]	@ (80001a0 <__do_global_dtors_aux+0x18>)
+ 800018c:	7823      	ldrb	r3, [r4, #0]
+ 800018e:	b933      	cbnz	r3, 800019e <__do_global_dtors_aux+0x16>
+ 8000190:	4b04      	ldr	r3, [pc, #16]	@ (80001a4 <__do_global_dtors_aux+0x1c>)
+ 8000192:	b113      	cbz	r3, 800019a <__do_global_dtors_aux+0x12>
+ 8000194:	4804      	ldr	r0, [pc, #16]	@ (80001a8 <__do_global_dtors_aux+0x20>)
+ 8000196:	f3af 8000 	nop.w
+ 800019a:	2301      	movs	r3, #1
+ 800019c:	7023      	strb	r3, [r4, #0]
+ 800019e:	bd10      	pop	{r4, pc}
+ 80001a0:	20000004 	.word	0x20000004
+ 80001a4:	00000000 	.word	0x00000000
+ 80001a8:	08000454 	.word	0x08000454
+
+080001ac <frame_dummy>:
+ 80001ac:	b508      	push	{r3, lr}
+ 80001ae:	4b03      	ldr	r3, [pc, #12]	@ (80001bc <frame_dummy+0x10>)
+ 80001b0:	b11b      	cbz	r3, 80001ba <frame_dummy+0xe>
+ 80001b2:	4903      	ldr	r1, [pc, #12]	@ (80001c0 <frame_dummy+0x14>)
+ 80001b4:	4803      	ldr	r0, [pc, #12]	@ (80001c4 <frame_dummy+0x18>)
+ 80001b6:	f3af 8000 	nop.w
+ 80001ba:	bd08      	pop	{r3, pc}
+ 80001bc:	00000000 	.word	0x00000000
+ 80001c0:	20000008 	.word	0x20000008
+ 80001c4:	08000454 	.word	0x08000454
+
+080001c8 <main>:
+
+//flag variable to indicate switch press event
+volatile uint16_t flag=0;
+
+int main(void)
+{
+ 80001c8:	b580      	push	{r7, lr}
+	init_exti0_switch();
+ 80001ca:	f000 f835 	bl	8000238 <init_exti0_switch>
+	led_init();
+ 80001ce:	f000 f879 	bl	80002c4 <led_init>
+ 80001d2:	4e15      	ldr	r6, [pc, #84]	@ (8000228 <main+0x60>)
+ 80001d4:	4f15      	ldr	r7, [pc, #84]	@ (800022c <main+0x64>)
+void SwDelayMs(uint32_t ms);
+
+uint32_t DWT_Init(void);
+
+static inline void DelayMs(volatile uint32_t ms) {
+	uint32_t init_ticks = DWT->CYCCNT;
+ 80001d6:	4c16      	ldr	r4, [pc, #88]	@ (8000230 <main+0x68>)
+	uint32_t ticks = (SystemCoreClock / 1000);
+ 80001d8:	4d16      	ldr	r5, [pc, #88]	@ (8000234 <main+0x6c>)
+
+	while(1)
+	{
+		if(flag == 1)
+ 80001da:	8833      	ldrh	r3, [r6, #0]
+ 80001dc:	b29b      	uxth	r3, r3
+ 80001de:	2b01      	cmp	r3, #1
+ 80001e0:	d1fb      	bne.n	80001da <main+0x12>
+		{
+			led_on_pin(RED_LED);
+ 80001e2:	200e      	movs	r0, #14
+ 80001e4:	f000 f896 	bl	8000314 <led_on_pin>
+ 80001e8:	683b      	ldr	r3, [r7, #0]
+	uint32_t init_ticks = DWT->CYCCNT;
+ 80001ea:	6861      	ldr	r1, [r4, #4]
+	uint32_t ticks = (SystemCoreClock / 1000);
+ 80001ec:	fba5 0303 	umull	r0, r3, r5, r3
+ 80001f0:	f44f 727a 	mov.w	r2, #1000	@ 0x3e8
+ 80001f4:	099b      	lsrs	r3, r3, #6
+	ms *= ticks;
+ 80001f6:	fb03 f202 	mul.w	r2, r3, r2
+	while ((DWT->CYCCNT - init_ticks) < ms);
+ 80001fa:	6863      	ldr	r3, [r4, #4]
+ 80001fc:	1a5b      	subs	r3, r3, r1
+ 80001fe:	4293      	cmp	r3, r2
+ 8000200:	d3fb      	bcc.n	80001fa <main+0x32>
+			DelayMs(1000);
+			led_off_pin(RED_LED);
+ 8000202:	200e      	movs	r0, #14
+ 8000204:	f000 f890 	bl	8000328 <led_off_pin>
+	uint32_t ticks = (SystemCoreClock / 1000);
+ 8000208:	683b      	ldr	r3, [r7, #0]
+	uint32_t init_ticks = DWT->CYCCNT;
+ 800020a:	6861      	ldr	r1, [r4, #4]
+	uint32_t ticks = (SystemCoreClock / 1000);
+ 800020c:	fba5 0303 	umull	r0, r3, r5, r3
+ 8000210:	f44f 727a 	mov.w	r2, #1000	@ 0x3e8
+ 8000214:	099b      	lsrs	r3, r3, #6
+	ms *= ticks;
+ 8000216:	fb03 f202 	mul.w	r2, r3, r2
+	while ((DWT->CYCCNT - init_ticks) < ms);
+ 800021a:	6863      	ldr	r3, [r4, #4]
+ 800021c:	1a5b      	subs	r3, r3, r1
+ 800021e:	4293      	cmp	r3, r2
+ 8000220:	d3fb      	bcc.n	800021a <main+0x52>
+			DelayMs(1000);
+			flag=0;
+ 8000222:	2300      	movs	r3, #0
+ 8000224:	8033      	strh	r3, [r6, #0]
+ 8000226:	e7d8      	b.n	80001da <main+0x12>
+ 8000228:	20000020 	.word	0x20000020
+ 800022c:	20000000 	.word	0x20000000
+ 8000230:	e0001000 	.word	0xe0001000
+ 8000234:	10624dd3 	.word	0x10624dd3
+
+08000238 <init_exti0_switch>:
+
+// Global volatile counter
+volatile uint32_t press_count = 0;
+
+void init_exti0_switch(void)
+{
+ 8000238:	b508      	push	{r3, lr}
+    // Initialize PA0 as input switch
+    switch_init();
+ 800023a:	f000 f87f 	bl	800033c <switch_init>
+
+    // Enable SYSCFG clock
+    RCC->APB2ENR |= BV(14);
+ 800023e:	480f      	ldr	r0, [pc, #60]	@ (800027c <init_exti0_switch+0x44>)
+
+    // Connect EXTI0 to PA0
+    SYSCFG->EXTICR[0] &= ~(0xFU);
+ 8000240:	490f      	ldr	r1, [pc, #60]	@ (8000280 <init_exti0_switch+0x48>)
+    RCC->APB2ENR |= BV(14);
+ 8000242:	6c42      	ldr	r2, [r0, #68]	@ 0x44
+
+    // Configure rising edge trigger
+    EXTI->RTSR |= BV(0);
+ 8000244:	4b0f      	ldr	r3, [pc, #60]	@ (8000284 <init_exti0_switch+0x4c>)
+    RCC->APB2ENR |= BV(14);
+ 8000246:	f442 4280 	orr.w	r2, r2, #16384	@ 0x4000
+ 800024a:	6442      	str	r2, [r0, #68]	@ 0x44
+    SYSCFG->EXTICR[0] &= ~(0xFU);
+ 800024c:	688a      	ldr	r2, [r1, #8]
+ 800024e:	f022 020f 	bic.w	r2, r2, #15
+ 8000252:	608a      	str	r2, [r1, #8]
+    EXTI->RTSR |= BV(0);
+ 8000254:	689a      	ldr	r2, [r3, #8]
+ */
+__STATIC_INLINE void __NVIC_ClearPendingIRQ(IRQn_Type IRQn)
+{
+  if ((int32_t)(IRQn) >= 0)
+  {
+    NVIC->ICPR[(((uint32_t)IRQn) >> 5UL)] = (uint32_t)(1UL << (((uint32_t)IRQn) & 0x1FUL));
+ 8000256:	490c      	ldr	r1, [pc, #48]	@ (8000288 <init_exti0_switch+0x50>)
+    EXTI->FTSR &= ~BV(0);
+
+    // Clear pending bit
+    EXTI->PR = BV(0);
+ 8000258:	2001      	movs	r0, #1
+    EXTI->RTSR |= BV(0);
+ 800025a:	4302      	orrs	r2, r0
+ 800025c:	609a      	str	r2, [r3, #8]
+    EXTI->FTSR &= ~BV(0);
+ 800025e:	68da      	ldr	r2, [r3, #12]
+ 8000260:	f022 0201 	bic.w	r2, r2, #1
+ 8000264:	60da      	str	r2, [r3, #12]
+    EXTI->PR = BV(0);
+ 8000266:	6158      	str	r0, [r3, #20]
+
+    // Enable EXTI0 interrupt
+    EXTI->IMR |= BV(0);
+ 8000268:	681a      	ldr	r2, [r3, #0]
+ 800026a:	2040      	movs	r0, #64	@ 0x40
+ 800026c:	f042 0201 	orr.w	r2, r2, #1
+ 8000270:	601a      	str	r2, [r3, #0]
+ 8000272:	f8c1 0180 	str.w	r0, [r1, #384]	@ 0x180
+    NVIC->ISER[(((uint32_t)IRQn) >> 5UL)] = (uint32_t)(1UL << (((uint32_t)IRQn) & 0x1FUL));
+ 8000276:	6008      	str	r0, [r1, #0]
+
+    // Enable EXTI0 in NVIC
+    NVIC_ClearPendingIRQ(EXTI0_IRQn);
+    NVIC_EnableIRQ(EXTI0_IRQn);
+}
+ 8000278:	bd08      	pop	{r3, pc}
+ 800027a:	bf00      	nop
+ 800027c:	40023800 	.word	0x40023800
+ 8000280:	40013800 	.word	0x40013800
+ 8000284:	40013c00 	.word	0x40013c00
+ 8000288:	e000e100 	.word	0xe000e100
+
+0800028c <EXTI0_IRQHandler>:
+
+void EXTI0_IRQHandler(void)
+{
+    if (EXTI->PR & BV(0))
+ 800028c:	4b0a      	ldr	r3, [pc, #40]	@ (80002b8 <EXTI0_IRQHandler+0x2c>)
+ 800028e:	695a      	ldr	r2, [r3, #20]
+ 8000290:	07d2      	lsls	r2, r2, #31
+ 8000292:	d50f      	bpl.n	80002b4 <EXTI0_IRQHandler+0x28>
+    {
+        // Clear pending bit
+        EXTI->PR = BV(0);
+
+        // Increment press counter
+        press_count++;
+ 8000294:	4a09      	ldr	r2, [pc, #36]	@ (80002bc <EXTI0_IRQHandler+0x30>)
+        EXTI->PR = BV(0);
+ 8000296:	2101      	movs	r1, #1
+ 8000298:	6159      	str	r1, [r3, #20]
+        press_count++;
+ 800029a:	6813      	ldr	r3, [r2, #0]
+ 800029c:	440b      	add	r3, r1
+ 800029e:	6013      	str	r3, [r2, #0]
+
+        // Check for every 3 presses
+        if (press_count >= 3)
+ 80002a0:	6813      	ldr	r3, [r2, #0]
+ 80002a2:	2b02      	cmp	r3, #2
+ 80002a4:	d906      	bls.n	80002b4 <EXTI0_IRQHandler+0x28>
+        {
+            // Toggle Red LED (PD14)
+            GPIOD->ODR ^= BV(14);
+ 80002a6:	4906      	ldr	r1, [pc, #24]	@ (80002c0 <EXTI0_IRQHandler+0x34>)
+ 80002a8:	694b      	ldr	r3, [r1, #20]
+
+            // Reset counter
+            press_count = 0;
+ 80002aa:	2000      	movs	r0, #0
+            GPIOD->ODR ^= BV(14);
+ 80002ac:	f483 4380 	eor.w	r3, r3, #16384	@ 0x4000
+ 80002b0:	614b      	str	r3, [r1, #20]
+            press_count = 0;
+ 80002b2:	6010      	str	r0, [r2, #0]
+        }
+    }
+}
+ 80002b4:	4770      	bx	lr
+ 80002b6:	bf00      	nop
+ 80002b8:	40013c00 	.word	0x40013c00
+ 80002bc:	20000024 	.word	0x20000024
+ 80002c0:	40020c00 	.word	0x40020c00
+
+080002c4 <led_init>:
+
+void led_init()
+{
+	//Led Connected to port D
+	//Enbale clock for portD
+	RCC->AHB1ENR |= BV(3);
+ 80002c4:	4911      	ldr	r1, [pc, #68]	@ (800030c <led_init+0x48>)
+	//Select mode o/p
+	GPIOD->MODER |=  ( BV(24) | BV(26) | BV(28) | BV(30) );
+ 80002c6:	4b12      	ldr	r3, [pc, #72]	@ (8000310 <led_init+0x4c>)
+	RCC->AHB1ENR |= BV(3);
+ 80002c8:	6b0a      	ldr	r2, [r1, #48]	@ 0x30
+ 80002ca:	f042 0208 	orr.w	r2, r2, #8
+ 80002ce:	630a      	str	r2, [r1, #48]	@ 0x30
+	GPIOD->MODER |=  ( BV(24) | BV(26) | BV(28) | BV(30) );
+ 80002d0:	681a      	ldr	r2, [r3, #0]
+ 80002d2:	f042 42aa 	orr.w	r2, r2, #1426063360	@ 0x55000000
+ 80002d6:	601a      	str	r2, [r3, #0]
+	GPIOD->MODER &= ~( BV(25) | BV(27) | BV(29) | BV(31) );
+ 80002d8:	681a      	ldr	r2, [r3, #0]
+ 80002da:	f022 422a 	bic.w	r2, r2, #2852126720	@ 0xaa000000
+ 80002de:	601a      	str	r2, [r3, #0]
+
+	//Select speed (Low)
+	GPIOD->OSPEEDR &= ~( BV(25) | BV(27) | BV(29) | BV(31) );
+ 80002e0:	689a      	ldr	r2, [r3, #8]
+ 80002e2:	f022 422a 	bic.w	r2, r2, #2852126720	@ 0xaa000000
+ 80002e6:	609a      	str	r2, [r3, #8]
+	GPIOD->OSPEEDR &= ~( BV(24) | BV(26) | BV(28) | BV(30) );
+ 80002e8:	689a      	ldr	r2, [r3, #8]
+ 80002ea:	f022 42aa 	bic.w	r2, r2, #1426063360	@ 0x55000000
+ 80002ee:	609a      	str	r2, [r3, #8]
+	//Select push pull
+	GPIOD->OTYPER &= ~( BV(12) | BV(13) | BV(14) | BV(15) );
+ 80002f0:	685a      	ldr	r2, [r3, #4]
+ 80002f2:	f422 4270 	bic.w	r2, r2, #61440	@ 0xf000
+ 80002f6:	605a      	str	r2, [r3, #4]
+	//select  no pull up pull down
+	GPIOD->PUPDR &= ~( BV(25) | BV(27) | BV(29) | BV(31) );
+ 80002f8:	68da      	ldr	r2, [r3, #12]
+ 80002fa:	f022 422a 	bic.w	r2, r2, #2852126720	@ 0xaa000000
+ 80002fe:	60da      	str	r2, [r3, #12]
+	GPIOD->PUPDR &= ~( BV(24) | BV(26) | BV(28) | BV(30) );
+ 8000300:	68da      	ldr	r2, [r3, #12]
+ 8000302:	f022 42aa 	bic.w	r2, r2, #1426063360	@ 0x55000000
+ 8000306:	60da      	str	r2, [r3, #12]
+}
+ 8000308:	4770      	bx	lr
+ 800030a:	bf00      	nop
+ 800030c:	40023800 	.word	0x40023800
+ 8000310:	40020c00 	.word	0x40020c00
+
+08000314 <led_on_pin>:
+
+void led_on_pin( uint16_t pin  )
+{
+	//on the led for given pin
+	GPIOD->ODR |= BV(pin);
+ 8000314:	4a03      	ldr	r2, [pc, #12]	@ (8000324 <led_on_pin+0x10>)
+ 8000316:	2301      	movs	r3, #1
+ 8000318:	6951      	ldr	r1, [r2, #20]
+ 800031a:	4083      	lsls	r3, r0
+ 800031c:	430b      	orrs	r3, r1
+ 800031e:	6153      	str	r3, [r2, #20]
+}
+ 8000320:	4770      	bx	lr
+ 8000322:	bf00      	nop
+ 8000324:	40020c00 	.word	0x40020c00
+
+08000328 <led_off_pin>:
+
+void led_off_pin( uint16_t pin  )
+{
+	//on the led for given pin
+	GPIOD->ODR &= ~BV(pin);
+ 8000328:	4903      	ldr	r1, [pc, #12]	@ (8000338 <led_off_pin+0x10>)
+ 800032a:	2201      	movs	r2, #1
+ 800032c:	694b      	ldr	r3, [r1, #20]
+ 800032e:	4082      	lsls	r2, r0
+ 8000330:	ea23 0302 	bic.w	r3, r3, r2
+ 8000334:	614b      	str	r3, [r1, #20]
+}
+ 8000336:	4770      	bx	lr
+ 8000338:	40020c00 	.word	0x40020c00
+
+0800033c <switch_init>:
+
+void switch_init()
+{
+	//Initalize PA0 as input pin for switch
+	//enable clock for PORT A -- AHB1ENR
+	RCC->AHB1ENR |= BV(0);
+ 800033c:	490b      	ldr	r1, [pc, #44]	@ (800036c <switch_init+0x30>)
+	//configure PA0 as input -- MODER
+	GPIOA->MODER &= ~( BV(0) | BV(1));
+ 800033e:	4b0c      	ldr	r3, [pc, #48]	@ (8000370 <switch_init+0x34>)
+	RCC->AHB1ENR |= BV(0);
+ 8000340:	6b0a      	ldr	r2, [r1, #48]	@ 0x30
+ 8000342:	f042 0201 	orr.w	r2, r2, #1
+ 8000346:	630a      	str	r2, [r1, #48]	@ 0x30
+	GPIOA->MODER &= ~( BV(0) | BV(1));
+ 8000348:	681a      	ldr	r2, [r3, #0]
+ 800034a:	f022 0203 	bic.w	r2, r2, #3
+ 800034e:	601a      	str	r2, [r3, #0]
+	//configure PA0 as push pull -- OTYPER
+	GPIOA->OTYPER &= ~BV(0); 
+ 8000350:	685a      	ldr	r2, [r3, #4]
+ 8000352:	f022 0201 	bic.w	r2, r2, #1
+ 8000356:	605a      	str	r2, [r3, #4]
+	//configure PA0 as low speed -- OSPEEDR
+	GPIOA->OSPEEDR &= ~( BV(0) | BV(1));
+ 8000358:	689a      	ldr	r2, [r3, #8]
+ 800035a:	f022 0203 	bic.w	r2, r2, #3
+ 800035e:	609a      	str	r2, [r3, #8]
+	//configure PA0 as no pull up no pull down -- PUPDR
+	GPIOA->PUPDR &= ~( BV(0) | BV(1));
+ 8000360:	68da      	ldr	r2, [r3, #12]
+ 8000362:	f022 0203 	bic.w	r2, r2, #3
+ 8000366:	60da      	str	r2, [r3, #12]
+}
+ 8000368:	4770      	bx	lr
+ 800036a:	bf00      	nop
+ 800036c:	40023800 	.word	0x40023800
+ 8000370:	40020000 	.word	0x40020000
+
+08000374 <SystemInit>:
+
+
+uint32_t DWT_Init(void)
+{
+    /* Disable TRC */
+    CoreDebug->DEMCR &= ~CoreDebug_DEMCR_TRCENA_Msk; // ~0x01000000;
+ 8000374:	4a0e      	ldr	r2, [pc, #56]	@ (80003b0 <SystemInit+0x3c>)
+    /* Enable TRC */
+    CoreDebug->DEMCR |=  CoreDebug_DEMCR_TRCENA_Msk; // 0x01000000;
+    /* Disable clock cycle counter */
+    DWT->CTRL &= ~DWT_CTRL_CYCCNTENA_Msk; //~0x00000001;
+ 8000376:	4b0f      	ldr	r3, [pc, #60]	@ (80003b4 <SystemInit+0x40>)
+    CoreDebug->DEMCR &= ~CoreDebug_DEMCR_TRCENA_Msk; // ~0x01000000;
+ 8000378:	f8d2 10fc 	ldr.w	r1, [r2, #252]	@ 0xfc
+ 800037c:	f021 7180 	bic.w	r1, r1, #16777216	@ 0x1000000
+ 8000380:	f8c2 10fc 	str.w	r1, [r2, #252]	@ 0xfc
+    CoreDebug->DEMCR |=  CoreDebug_DEMCR_TRCENA_Msk; // 0x01000000;
+ 8000384:	f8d2 10fc 	ldr.w	r1, [r2, #252]	@ 0xfc
+ 8000388:	f041 7180 	orr.w	r1, r1, #16777216	@ 0x1000000
+ 800038c:	f8c2 10fc 	str.w	r1, [r2, #252]	@ 0xfc
+    DWT->CTRL &= ~DWT_CTRL_CYCCNTENA_Msk; //~0x00000001;
+ 8000390:	681a      	ldr	r2, [r3, #0]
+ 8000392:	f022 0201 	bic.w	r2, r2, #1
+ 8000396:	601a      	str	r2, [r3, #0]
+    /* Enable  clock cycle counter */
+    DWT->CTRL |=  DWT_CTRL_CYCCNTENA_Msk; //0x00000001;
+ 8000398:	681a      	ldr	r2, [r3, #0]
+    /* Reset the clock cycle counter value */
+    DWT->CYCCNT = 0;
+ 800039a:	2000      	movs	r0, #0
+    DWT->CTRL |=  DWT_CTRL_CYCCNTENA_Msk; //0x00000001;
+ 800039c:	f042 0201 	orr.w	r2, r2, #1
+ 80003a0:	601a      	str	r2, [r3, #0]
+    DWT->CYCCNT = 0;
+ 80003a2:	6058      	str	r0, [r3, #4]
+    /* 3 NO OPERATION instructions */
+    __ASM volatile ("NOP");
+ 80003a4:	bf00      	nop
+    __ASM volatile ("NOP");
+ 80003a6:	bf00      	nop
+    __ASM volatile ("NOP");
+ 80003a8:	bf00      	nop
+    /* Check if clock cycle counter has started: 0 on success */
+    return !(DWT->CYCCNT);
+ 80003aa:	685b      	ldr	r3, [r3, #4]
+}
+ 80003ac:	4770      	bx	lr
+ 80003ae:	bf00      	nop
+ 80003b0:	e000ed00 	.word	0xe000ed00
+ 80003b4:	e0001000 	.word	0xe0001000
+
+080003b8 <Reset_Handler>:
+
+  .section .text.Reset_Handler
+  .weak Reset_Handler
+  .type Reset_Handler, %function
+Reset_Handler:
+  ldr   r0, =_estack
+ 80003b8:	480d      	ldr	r0, [pc, #52]	@ (80003f0 <LoopForever+0x2>)
+  mov   sp, r0          /* set stack pointer */
+ 80003ba:	4685      	mov	sp, r0
+/* Call the clock system initialization function.*/
+  bl  SystemInit
+ 80003bc:	f7ff ffda 	bl	8000374 <SystemInit>
+
+/* Copy the data segment initializers from flash to SRAM */
+  ldr r0, =_sdata
+ 80003c0:	480c      	ldr	r0, [pc, #48]	@ (80003f4 <LoopForever+0x6>)
+  ldr r1, =_edata
+ 80003c2:	490d      	ldr	r1, [pc, #52]	@ (80003f8 <LoopForever+0xa>)
+  ldr r2, =_sidata
+ 80003c4:	4a0d      	ldr	r2, [pc, #52]	@ (80003fc <LoopForever+0xe>)
+  movs r3, #0
+ 80003c6:	2300      	movs	r3, #0
+  b LoopCopyDataInit
+ 80003c8:	e002      	b.n	80003d0 <LoopCopyDataInit>
+
+080003ca <CopyDataInit>:
+
+CopyDataInit:
+  ldr r4, [r2, r3]
+ 80003ca:	58d4      	ldr	r4, [r2, r3]
+  str r4, [r0, r3]
+ 80003cc:	50c4      	str	r4, [r0, r3]
+  adds r3, r3, #4
+ 80003ce:	3304      	adds	r3, #4
+
+080003d0 <LoopCopyDataInit>:
+
+LoopCopyDataInit:
+  adds r4, r0, r3
+ 80003d0:	18c4      	adds	r4, r0, r3
+  cmp r4, r1
+ 80003d2:	428c      	cmp	r4, r1
+  bcc CopyDataInit
+ 80003d4:	d3f9      	bcc.n	80003ca <CopyDataInit>
+
+/* Zero fill the bss segment. */
+  ldr r2, =_sbss
+ 80003d6:	4a0a      	ldr	r2, [pc, #40]	@ (8000400 <LoopForever+0x12>)
+  ldr r4, =_ebss
+ 80003d8:	4c0a      	ldr	r4, [pc, #40]	@ (8000404 <LoopForever+0x16>)
+  movs r3, #0
+ 80003da:	2300      	movs	r3, #0
+  b LoopFillZerobss
+ 80003dc:	e001      	b.n	80003e2 <LoopFillZerobss>
+
+080003de <FillZerobss>:
+
+FillZerobss:
+  str  r3, [r2]
+ 80003de:	6013      	str	r3, [r2, #0]
+  adds r2, r2, #4
+ 80003e0:	3204      	adds	r2, #4
+
+080003e2 <LoopFillZerobss>:
+
+LoopFillZerobss:
+  cmp r2, r4
+ 80003e2:	42a2      	cmp	r2, r4
+  bcc FillZerobss
+ 80003e4:	d3fb      	bcc.n	80003de <FillZerobss>
+
+
+/* Call static constructors */
+  bl __libc_init_array
+ 80003e6:	f000 f811 	bl	800040c <__libc_init_array>
+/* Call the application's entry point.*/
+
+  bl main
+ 80003ea:	f7ff feed 	bl	80001c8 <main>
+
+080003ee <LoopForever>:
+
+LoopForever:
+  b LoopForever
+ 80003ee:	e7fe      	b.n	80003ee <LoopForever>
+  ldr   r0, =_estack
+ 80003f0:	20020000 	.word	0x20020000
+  ldr r0, =_sdata
+ 80003f4:	20000000 	.word	0x20000000
+  ldr r1, =_edata
+ 80003f8:	20000004 	.word	0x20000004
+  ldr r2, =_sidata
+ 80003fc:	08000474 	.word	0x08000474
+  ldr r2, =_sbss
+ 8000400:	20000004 	.word	0x20000004
+  ldr r4, =_ebss
+ 8000404:	20000028 	.word	0x20000028
+
+08000408 <ADC_IRQHandler>:
+ * @retval : None
+*/
+  .section .text.Default_Handler,"ax",%progbits
+Default_Handler:
+Infinite_Loop:
+  b Infinite_Loop
+ 8000408:	e7fe      	b.n	8000408 <ADC_IRQHandler>
+	...
+
+0800040c <__libc_init_array>:
+ 800040c:	b570      	push	{r4, r5, r6, lr}
+ 800040e:	4b0d      	ldr	r3, [pc, #52]	@ (8000444 <__libc_init_array+0x38>)
+ 8000410:	4d0d      	ldr	r5, [pc, #52]	@ (8000448 <__libc_init_array+0x3c>)
+ 8000412:	1b5b      	subs	r3, r3, r5
+ 8000414:	109c      	asrs	r4, r3, #2
+ 8000416:	2600      	movs	r6, #0
+ 8000418:	42a6      	cmp	r6, r4
+ 800041a:	d109      	bne.n	8000430 <__libc_init_array+0x24>
+ 800041c:	f000 f81a 	bl	8000454 <_init>
+ 8000420:	4d0a      	ldr	r5, [pc, #40]	@ (800044c <__libc_init_array+0x40>)
+ 8000422:	4b0b      	ldr	r3, [pc, #44]	@ (8000450 <__libc_init_array+0x44>)
+ 8000424:	1b5b      	subs	r3, r3, r5
+ 8000426:	109c      	asrs	r4, r3, #2
+ 8000428:	2600      	movs	r6, #0
+ 800042a:	42a6      	cmp	r6, r4
+ 800042c:	d105      	bne.n	800043a <__libc_init_array+0x2e>
+ 800042e:	bd70      	pop	{r4, r5, r6, pc}
+ 8000430:	f855 3b04 	ldr.w	r3, [r5], #4
+ 8000434:	4798      	blx	r3
+ 8000436:	3601      	adds	r6, #1
+ 8000438:	e7ee      	b.n	8000418 <__libc_init_array+0xc>
+ 800043a:	f855 3b04 	ldr.w	r3, [r5], #4
+ 800043e:	4798      	blx	r3
+ 8000440:	3601      	adds	r6, #1
+ 8000442:	e7f2      	b.n	800042a <__libc_init_array+0x1e>
+ 8000444:	0800046c 	.word	0x0800046c
+ 8000448:	0800046c 	.word	0x0800046c
+ 800044c:	0800046c 	.word	0x0800046c
+ 8000450:	08000470 	.word	0x08000470
+
+08000454 <_init>:
+ 8000454:	b5f8      	push	{r3, r4, r5, r6, r7, lr}
+ 8000456:	bf00      	nop
+ 8000458:	bcf8      	pop	{r3, r4, r5, r6, r7}
+ 800045a:	bc08      	pop	{r3}
+ 800045c:	469e      	mov	lr, r3
+ 800045e:	4770      	bx	lr
+
+08000460 <_fini>:
+ 8000460:	b5f8      	push	{r3, r4, r5, r6, r7, lr}
+ 8000462:	bf00      	nop
+ 8000464:	bcf8      	pop	{r3, r4, r5, r6, r7}
+ 8000466:	bc08      	pop	{r3}
+ 8000468:	469e      	mov	lr, r3
+ 800046a:	4770      	bx	lr

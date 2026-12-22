@@ -1,0 +1,4 @@
+../Src/main.c:28:6:init_exti0_switch	0	static
+../Src/main.c:58:6:EXTI0_IRQHandler	0	static
+../Src/main.c:68:5:check_switch_press	0	static
+../Src/main.c:75:5:main	8	static
